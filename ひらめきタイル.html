@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>ひらめきタイル — スライドパズル</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap');
+    :root{--ink:#252a32;--muted:#89909a;--paper:#f7f6f2;--panel:#fff;--blue:#4574da;--line:#e8e8e4;--shadow:0 18px 50px #303a4b12}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:'DM Sans','Noto Sans JP',sans-serif;display:grid;place-items:center;padding:28px}
+    button{font:inherit}.app{width:min(100%,1000px);display:grid;grid-template-columns:1fr 318px;gap:50px;align-items:center}.main{min-width:0}.brand{display:flex;align-items:center;gap:11px;margin-bottom:25px}.brand-mark{width:38px;height:38px;background:#e9efff;border-radius:12px;display:grid;place-items:center;color:var(--blue);font-weight:800;font-size:19px}.brand-name{font-size:14px;letter-spacing:.03em;font-weight:700}.brand-sub{font-size:11px;color:var(--muted);margin-top:1px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.16em;margin:0 0 7px}.title{font-size:clamp(29px,4vw,43px);letter-spacing:-.045em;margin:0;font-weight:800;line-height:1.18}.lead{font-size:14px;line-height:1.8;color:#727986;margin:12px 0 22px}.board-wrap{width:min(100%,500px);position:relative}.board{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:100%;aspect-ratio:1;padding:10px;background:#e9e8e2;border-radius:19px;box-shadow:inset 0 2px 5px #3239420a,0 10px 25px #3239420b;touch-action:manipulation}.tile{border:0;border-radius:12px;background:var(--panel);color:var(--ink);font-size:clamp(22px,4.8vw,38px);font-weight:700;cursor:pointer;box-shadow:0 3px 8px #252a3210;transition:transform .14s,background .14s,box-shadow .14s;animation:appear .2s ease-out}.tile:hover{transform:translateY(-2px);box-shadow:0 6px 14px #252a321c}.tile:focus-visible,.action:focus-visible,.size-btn:focus-visible{outline:3px solid #7aa0f5;outline-offset:3px}.tile.correct{color:var(--blue);background:#f5f7ff}.tile.empty{visibility:hidden;pointer-events:none;box-shadow:none}.tile.bump{animation:bump .18s}.controls{display:flex;align-items:center;gap:12px;margin-top:15px}.action{border:1px solid var(--line);background:#fff;color:#4c535e;border-radius:10px;padding:10px 15px;font-weight:600;font-size:12px;cursor:pointer;transition:.15s}.action:hover{border-color:#cbd2df;background:#fbfcff}.action.primary{border-color:var(--blue);background:var(--blue);color:#fff;box-shadow:0 4px 10px #4574da30}.action.primary:hover{background:#3968cc}.hint{font-size:11px;color:var(--muted);margin-left:auto}.side{border-left:1px solid var(--line);padding-left:34px}.side h2{font-size:14px;margin:0 0 14px;font-weight:700}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 15px}.stat-label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.08em}.stat-value{font-size:24px;font-weight:700;margin-top:2px;letter-spacing:-.03em}.stat-value small{font-size:12px;color:var(--muted);font-weight:500;margin-left:3px}.section{margin-top:28px}.sizes{display:flex;gap:7px}.size-btn{border:1px solid var(--line);background:#fff;color:#717782;border-radius:8px;padding:7px 11px;font-size:11px;cursor:pointer;font-weight:600}.size-btn.active{background:#edf2ff;color:var(--blue);border-color:#d4e0ff}.how{padding:16px;background:#fff;border:1px solid var(--line);border-radius:13px}.how-row{display:flex;align-items:flex-start;gap:11px;margin:9px 0;font-size:11px;color:#727986;line-height:1.6}.how-row:last-child{margin-bottom:0}.how-icon{color:var(--blue);width:17px;text-align:center;font-weight:700;font-size:14px}.message{min-height:20px;color:var(--blue);font-size:12px;font-weight:600;margin:9px 0 0;text-align:center}.footer{margin-top:24px;color:#a1a5ab;font-size:10px;text-align:center}.win .board{box-shadow:0 0 0 3px #c9d8ff,0 12px 32px #4574da22}
+    @keyframes appear{from{transform:scale(.93);opacity:.4}to{transform:scale(1);opacity:1}}@keyframes bump{50%{transform:scale(.94)}}
+    @media(max-width:760px){body{padding:20px 17px;align-items:start}.app{grid-template-columns:1fr;gap:27px;max-width:500px}.brand{margin-bottom:20px}.side{border-left:0;border-top:1px solid var(--line);padding:23px 0 0}.board-wrap{margin:auto}.side .section{margin-top:20px}.hint{display:none}.footer{margin-top:10px}}
+  </style>
+</head>
+<body>
+  <main class="app" id="app">
+    <section class="main" aria-label="ゲーム">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">▦</div><div><div class="brand-name">PUZZLE STUDIO</div><div class="brand-sub">ひらめきタイル</div></div></div>
+      <p class="eyebrow">SLIDE PUZZLE</p><h1 class="title">数字を、そろえよう。</h1>
+      <p class="lead">タイルを動かして、1から順番に並べよう。<br>空いているマスのとなりをタップしてね。</p>
+      <div class="board-wrap"><div class="board" id="board" role="group" aria-label="スライドパズルの盤面"></div><p class="message" id="message" aria-live="polite"></p></div>
+      <div class="controls"><button class="action primary" id="shuffle">↻　シャッフル</button><button class="action" id="undo" disabled>↶　もどす</button><span class="hint">キーボードの矢印キーでも操作できます</span></div>
+    </section>
+    <aside class="side">
+      <h2>プレイ状況</h2><div class="stats"><div class="stat"><div class="stat-label">MOVES</div><div class="stat-value" id="moves">0<small>手</small></div></div><div class="stat"><div class="stat-label">TIME</div><div class="stat-value" id="time">00:00</div></div></div>
+      <div class="section"><h2>難易度</h2><div class="sizes" role="group" aria-label="難易度"><button class="size-btn" data-size="3">3 × 3</button><button class="size-btn active" data-size="4" aria-pressed="true">4 × 4</button><button class="size-btn" data-size="5">5 × 5</button></div></div>
+      <div class="section"><h2>遊び方</h2><div class="how"><div class="how-row"><span class="how-icon">↕</span><span>空白のマスに隣り合うタイルを動かせます。</span></div><div class="how-row"><span class="how-icon">⌖</span><span>数字を左上から順番に並べたらクリア。</span></div><div class="how-row"><span class="how-icon">↶</span><span>「もどす」で直前の一手を取り消せます。</span></div></div></div>
+      <p class="footer">ゆっくり考えて、自分のペースで。</p>
+    </aside>
+  </main>
+<script>
+(()=>{
+  const boardEl=document.querySelector('#board'),movesEl=document.querySelector('#moves'),timeEl=document.querySelector('#time'),messageEl=document.querySelector('#message'),undoBtn=document.querySelector('#undo'),app=document.querySelector('#app');
+  let size=4,tiles=[],moves=0,seconds=0,timer=null,history=[],started=false,locked=false;
+  const solved=()=>Array.from({length:size*size},(_,i)=>(i+1)%(size*size));
+  const neighbors=idx=>{const r=Math.floor(idx/size),c=idx%size;return [[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&y<size&&x>=0&&x<size).map(([y,x])=>y*size+x)};
+  const formatTime=n=>`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
+  function draw(){boardEl.style.gridTemplateColumns=`repeat(${size},1fr)`;boardEl.replaceChildren();tiles.forEach((v,i)=>{const b=document.createElement('button');b.className='tile'+(v===0?' empty':'')+(v===i+1?' correct':'');b.type='button';b.setAttribute('aria-label',v===0?'空白':`${v}のタイル`);if(v)b.textContent=v;b.addEventListener('click',()=>move(i));boardEl.append(b)});movesEl.innerHTML=`${moves}<small>手</small>`;undoBtn.disabled=!history.length;document.querySelectorAll('.size-btn').forEach(b=>{const active=+b.dataset.size===size;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)})}
+  function startClock(){if(timer)return;timer=setInterval(()=>{seconds++;timeEl.textContent=formatTime(seconds)},1000)}
+  function move(i,fromUndo=false){if(locked)return;const empty=tiles.indexOf(0);if(!neighbors(empty).includes(i)){const el=boardEl.children[i];el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');return}if(!fromUndo){history.push(tiles.slice());moves++;startClock()}[tiles[i],tiles[empty]]=[tiles[empty],tiles[i]];messageEl.textContent='';draw();if(tiles.every((v,j)=>v===solved()[j]))win()}
+  function win(){clearInterval(timer);timer=null;messageEl.textContent=`クリア！ ${moves}手・${formatTime(seconds)}で完成しました ✨`;app.classList.add('win')}
+  function shuffle(){clearInterval(timer);timer=null;seconds=0;moves=0;history=[];started=false;app.classList.remove('win');messageEl.textContent='';timeEl.textContent='00:00';tiles=solved();let prev=-1;for(let n=0;n<size*size*size*30;n++){const e=tiles.indexOf(0),opts=neighbors(e).filter(x=>x!==prev);const pick=opts[Math.floor(Math.random()*opts.length)];[tiles[pick],tiles[e]]=[tiles[e],tiles[pick]];prev=e}if(tiles.every((v,i)=>v===solved()[i])){const e=tiles.indexOf(0),pick=neighbors(e)[0];[tiles[pick],tiles[e]]=[tiles[e],tiles[pick]]}draw()}
+  function undo(){if(!history.length)return;tiles=history.pop();moves=Math.max(0,moves-1);messageEl.textContent='';app.classList.remove('win');draw();if(!history.length&&moves===0){clearInterval(timer);timer=null;seconds=0;timeEl.textContent='00:00'}}
+  function setSize(n){size=n;shuffle()}
+  document.querySelector('#shuffle').addEventListener('click',shuffle);undoBtn.addEventListener('click',undo);document.querySelectorAll('.size-btn').forEach(b=>b.addEventListener('click',()=>setSize(+b.dataset.size)));
+  document.addEventListener('keydown',e=>{const key={ArrowUp:1,ArrowDown:-1,ArrowLeft:size,ArrowRight:-size}[e.key];if(key===undefined)return;e.preventDefault();const empty=tiles.indexOf(0),target=empty+key;if(target>=0&&target<tiles.length&&neighbors(empty).includes(target))move(target)});
+  shuffle();
+})();
+</script>
+</body>
+</html>
